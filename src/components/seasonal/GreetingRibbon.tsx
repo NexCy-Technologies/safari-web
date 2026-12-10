@@ -39,7 +39,7 @@ export default function GreetingRibbon() {
     >
       <div className="pointer-events-auto inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#0b1f16]/90 backdrop-blur-md border border-amber-400/35 text-emerald-50 shadow-lg shadow-black/30 text-[11px] sm:text-xs font-medium whitespace-nowrap">
         <span className="truncate">
-          Season&apos;s Greetings from Udawalawe Wild 🐘🎄
+          Season&apos;s Greetings from Nuwan Safari 🐘🎄
         </span>
         <button
           type="button"

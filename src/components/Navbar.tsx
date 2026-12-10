@@ -20,7 +20,13 @@ export default function Navbar({ theme, toggleTheme, onOpenBooking }: NavbarProp
   const isDark = theme === "dark"
   const [scrolled, setScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [mounted, setMounted] = useState(false)
   const { active: seasonalActive, effects: seasonalEffects } = useSeasonal()
+  const showSeasonal = mounted && seasonalActive
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   useEffect(() => {
     const handleScroll = () => {
@@ -57,7 +63,7 @@ export default function Navbar({ theme, toggleTheme, onOpenBooking }: NavbarProp
           : "bg-gradient-to-b from-white/90 via-white/50 to-transparent py-3 sm:py-5"
       }`}
     >
-      {seasonalActive && seasonalEffects.lights && <FestiveLights />}
+      {showSeasonal && seasonalEffects.lights && <FestiveLights />}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
         <a href="#" className="flex items-center gap-2.5 sm:gap-3 group shrink-0">
           <div className="relative shrink-0">
@@ -71,7 +77,7 @@ export default function Navbar({ theme, toggleTheme, onOpenBooking }: NavbarProp
                 priority
               />
             </div>
-            {seasonalActive && seasonalEffects.hatOnLogo && <SantaHat />}
+            {showSeasonal && seasonalEffects.hatOnLogo && <SantaHat />}
           </div>
           <div className="flex flex-col">
             <span className={`font-black tracking-wider text-sm sm:text-base leading-tight uppercase font-playfair ${getNavTextColor()}`}>

@@ -1,5 +1,6 @@
 "use client"
 
+import { useEffect, useState } from "react"
 import Image from "next/image"
 import { Icon } from "@iconify/react"
 import { motion } from "framer-motion"
@@ -11,7 +12,12 @@ interface FooterProps {
 
 export default function Footer({ theme }: FooterProps) {
   const isDark = theme === "dark"
+  const [mounted, setMounted] = useState(false)
   const { active: seasonalActive, effects: seasonalEffects } = useSeasonal()
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   const containerVariants: import("framer-motion").Variants = {
     hidden: { opacity: 0, y: 20 },
@@ -122,7 +128,7 @@ export default function Footer({ theme }: FooterProps) {
           className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between text-xs opacity-75 gap-4"
         >
           <span>&copy; {new Date().getFullYear()} Udawalawe Safari by Nuwan. All rights reserved.</span>
-          {seasonalActive && seasonalEffects.footerLine && (
+          {mounted && seasonalActive && seasonalEffects.footerLine && (
             <span className="text-emerald-300/90 font-medium text-center">
               Wishing you wild adventures &amp; warm Season&apos;s Greetings from Udawalawe 🎄🐘
             </span>
