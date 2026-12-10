@@ -5,6 +5,7 @@ import "./globals.css"
 import { Suspense } from "react"
 import Script from "next/script"
 import { Analytics } from '@vercel/analytics/next'
+import SeasonalProvider from "@/components/seasonal/SeasonalProvider"
 
 const inter = Inter({
   subsets: ["latin"],
@@ -379,7 +380,9 @@ export default function RootLayout({
             </noscript>
           </>
         )}
-        <Suspense fallback={null}>{children}</Suspense>
+        <SeasonalProvider>
+          <Suspense fallback={null}>{children}</Suspense>
+        </SeasonalProvider>
         <Analytics />
       </body>
     </html>

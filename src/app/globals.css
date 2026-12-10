@@ -434,4 +434,55 @@ img {
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .parallax-layer, .hero-deco, .hero-bird, .hero-leaf, .hero-particles { animation: none !important; transition: none !important; }
+  .seasonal-bulb, .seasonal-cta-sparkle { animation: none !important; }
+}
+
+/* Seasonal (Christmas) festive accents - active only when html[data-seasonal="christmas"] */
+@keyframes seasonal-twinkle {
+  0%, 100% { opacity: 0.95; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.88); }
+}
+
+.seasonal-bulb {
+  animation: seasonal-twinkle 2.4s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+/* Subtle frosted snow-settling edge on navbar & cards */
+html[data-seasonal="christmas"] .seasonal-snow-cap {
+  position: relative;
+}
+html[data-seasonal="christmas"] .seasonal-snow-cap::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 3px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 20%,
+    rgba(240, 253, 250, 0.8) 50%,
+    rgba(255, 255, 255, 0.55) 80%,
+    transparent 100%
+  );
+  filter: blur(0.5px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Gentle sparkle/glow on primary CTA buttons */
+@keyframes seasonal-cta-glow {
+  0%, 100% {
+    box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.35), 0 0 14px rgba(251, 191, 36, 0.25);
+  }
+  50% {
+    box-shadow: 0 12px 30px -5px rgba(16, 185, 129, 0.5), 0 0 22px rgba(251, 191, 36, 0.45);
+  }
+}
+
+html[data-seasonal="christmas"][data-seasonal-sparkles="true"] .seasonal-cta-sparkle {
+  animation: seasonal-cta-glow 3.2s ease-in-out infinite;
 }

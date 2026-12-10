@@ -138,7 +138,7 @@ export default function Hero({ theme, onOpenBooking }: HeroProps) {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={onOpenBooking}
-            className="w-full sm:w-auto px-8 py-4 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm uppercase tracking-wider shadow-xl shadow-emerald-900/30 hover:shadow-emerald-500/40 transition-colors duration-300 flex items-center justify-center gap-3 group"
+            className="w-full sm:w-auto px-8 py-4 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-black text-sm uppercase tracking-wider shadow-xl shadow-emerald-900/30 hover:shadow-emerald-500/40 transition-colors duration-300 flex items-center justify-center gap-3 group seasonal-cta-sparkle"
           >
             <Icon icon="mdi:calendar-check" className="w-5 h-5 text-amber-300 group-hover:scale-110 transition-transform" />
             <span>Book Your Jeep Safari</span>

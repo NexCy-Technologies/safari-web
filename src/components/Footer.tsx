@@ -3,6 +3,7 @@
 import Image from "next/image"
 import { Icon } from "@iconify/react"
 import { motion } from "framer-motion"
+import { useSeasonal } from "@/components/seasonal/SeasonalProvider"
 
 interface FooterProps {
   theme: "light" | "dark"
@@ -10,6 +11,7 @@ interface FooterProps {
 
 export default function Footer({ theme }: FooterProps) {
   const isDark = theme === "dark"
+  const { active: seasonalActive, effects: seasonalEffects } = useSeasonal()
 
   const containerVariants: import("framer-motion").Variants = {
     hidden: { opacity: 0, y: 20 },
@@ -120,6 +122,11 @@ export default function Footer({ theme }: FooterProps) {
           className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between text-xs opacity-75 gap-4"
         >
           <span>&copy; {new Date().getFullYear()} Udawalawe Safari by Nuwan. All rights reserved.</span>
+          {seasonalActive && seasonalEffects.footerLine && (
+            <span className="text-emerald-300/90 font-medium text-center">
+              Wishing you wild adventures &amp; warm Season&apos;s Greetings from Udawalawe 🎄🐘
+            </span>
+          )}
           <a
             href="https://nexcy.lk"
             target="_blank"

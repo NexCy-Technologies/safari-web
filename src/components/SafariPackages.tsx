@@ -65,7 +65,7 @@ export default function SafariPackages({ theme, onSelectPackage }: SafariPackage
               variants={cardVariants}
               whileHover={{ y: -10 }}
               key={pkg.id}
-              className={`relative rounded-[2rem] p-6 md:p-8 flex flex-col justify-between transition-shadow duration-300 ${
+              className={`relative rounded-[2rem] p-6 md:p-8 flex flex-col justify-between transition-shadow duration-300 seasonal-snow-cap ${
                 pkg.popular
                   ? isDark
                     ? "bg-gradient-to-b from-emerald-900/50 via-[#0e221b] to-[#08110d] border-2 border-emerald-500/80 shadow-[0_0_30px_-5px_rgba(16,185,129,0.3)]"

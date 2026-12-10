@@ -2,8 +2,13 @@
 
 import { useState, useEffect } from "react"
 import Image from "next/image"
+import dynamic from "next/dynamic"
 import { Icon } from "@iconify/react"
 import { motion, AnimatePresence } from "framer-motion"
+import { useSeasonal } from "@/components/seasonal/SeasonalProvider"
+
+const FestiveLights = dynamic(() => import("@/components/seasonal/FestiveLights"), { ssr: false })
+const SantaHat = dynamic(() => import("@/components/seasonal/SantaHat"), { ssr: false })
 
 interface NavbarProps {
   theme: "light" | "dark"
@@ -15,6 +20,7 @@ export default function Navbar({ theme, toggleTheme, onOpenBooking }: NavbarProp
   const isDark = theme === "dark"
   const [scrolled, setScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const { active: seasonalActive, effects: seasonalEffects } = useSeasonal()
 
   useEffect(() => {
     const handleScroll = () => {
@@ -44,24 +50,28 @@ export default function Navbar({ theme, toggleTheme, onOpenBooking }: NavbarProp
       className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
         scrolled
           ? isDark
-            ? "bg-[#0b1712]/90 backdrop-blur-md border-b border-white/10 shadow-xl py-2.5 sm:py-3"
-            : "bg-white/95 backdrop-blur-md border-b border-emerald-900/10 shadow-md py-2.5 sm:py-3 text-emerald-950"
+            ? "bg-[#0b1712]/90 backdrop-blur-md border-b border-white/10 shadow-xl py-2.5 sm:py-3 seasonal-snow-cap"
+            : "bg-white/95 backdrop-blur-md border-b border-emerald-900/10 shadow-md py-2.5 sm:py-3 text-emerald-950 seasonal-snow-cap"
           : isDark
           ? "bg-gradient-to-b from-black/80 via-black/40 to-transparent py-3 sm:py-5"
           : "bg-gradient-to-b from-white/90 via-white/50 to-transparent py-3 sm:py-5"
       }`}
     >
+      {seasonalActive && seasonalEffects.lights && <FestiveLights />}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
         <a href="#" className="flex items-center gap-2.5 sm:gap-3 group shrink-0">
-          <div className="relative w-9 h-9 sm:w-11 sm:h-11 rounded-full overflow-hidden border border-emerald-500/40 shadow-lg group-hover:scale-105 transition-transform duration-300">
-            <Image
-              src="/logo.webp"
-              alt="Udawalawe Safari by Nuwan"
-              fill
-              className="object-cover"
-              sizes="44px"
-              priority
-            />
+          <div className="relative shrink-0">
+            <div className="relative w-9 h-9 sm:w-11 sm:h-11 rounded-full overflow-hidden border border-emerald-500/40 shadow-lg group-hover:scale-105 transition-transform duration-300">
+              <Image
+                src="/logo.webp"
+                alt="Udawalawe Safari by Nuwan"
+                fill
+                className="object-cover"
+                sizes="44px"
+                priority
+              />
+            </div>
+            {seasonalActive && seasonalEffects.hatOnLogo && <SantaHat />}
           </div>
           <div className="flex flex-col">
             <span className={`font-black tracking-wider text-sm sm:text-base leading-tight uppercase font-playfair ${getNavTextColor()}`}>
